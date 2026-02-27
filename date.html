@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Piyali, from Sourav ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap');
+
+        :root {
+            --pink: #ff4d6d;
+            --light-pink: #ffccd5;
+            --glass: rgba(255, 255, 255, 0.9);
+            --shadow: 0 12px 40px 0 rgba(255, 77, 109, 0.25);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe5ec 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #444;
+            padding: 20px;
+        }
+
+        .main-container {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+            padding: 40px 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.2rem; color: var(--pink); margin: 0; }
+        .sub { font-weight: 600; color: #888; letter-spacing: 1px; margin-bottom: 30px; text-transform: uppercase; font-size: 0.9rem; }
+
+        /* Quest Heart Phase */
+        #click-heart {
+            font-size: 120px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px rgba(255, 77, 109, 0.4));
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin: 20px 0;
+            display: inline-block;
+        }
+        #click-heart:hover { transform: scale(1.1); }
+        #click-heart:active { transform: scale(0.9); }
+
+        .meter-container {
+            width: 300px;
+            height: 14px;
+            background: #eee;
+            border-radius: 20px;
+            margin: 20px auto;
+            overflow: hidden;
+            border: 2px solid white;
+        }
+        #bar { width: 0%; height: 100%; background: linear-gradient(90deg, #ff85a2, #ff4d6d); transition: 0.4s ease-out; }
+
+        /* Grid Selection Phase */
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .option-card {
+            background: white;
+            border-radius: 25px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .option-card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--pink);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.15);
+        }
+
+        .option-img { 
+            width: 100%; 
+            height: 120px; 
+            object-fit: cover; 
+            border-radius: 18px; 
+            margin-bottom: 12px; 
+            background: #ffe5ec; /* Placeholder color */
+        }
+
+        .option-card h3 { margin: 5px 0; color: var(--pink); font-size: 1.2rem; }
+        .option-card p { font-size: 0.75rem; line-height: 1.3; color: #666; margin-bottom: 10px; }
+
+        .select-btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* Final Redemption */
+        #countdown { font-size: 2.8rem; font-weight: 700; color: var(--pink); margin: 15px 0; display: block; letter-spacing: -1px; }
+        .whatsapp-btn { background: #25D366; color: white; text-decoration: none; padding: 18px 40px; border-radius: 50px; font-weight: 700; display: inline-block; margin-top: 10px; box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3); }
+
+        .hidden { display: none !important; }
+
+        /* Floating background elements */
+        .bg-heart { position: fixed; color: rgba(255, 77, 109, 0.15); pointer-events: none; z-index: 1; animation: floatUp 8s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(110vh) rotate(0deg); } 100% { transform: translateY(-10vh) rotate(360deg); } }
+
+        @media (max-width: 480px) {
+            .option-grid { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div id="quest-screen">
+            <p class="sub">FOR PIYALI, WITH LOVE ❤️</p>
+            <h1>The Golden Choice</h1>
+            <p>Your surprise is locked! Tap the heart to reveal your options.</p>
+            
+            <div id="click-heart">❤️</div>
+            
+            <div class="meter-container"><div id="bar"></div></div>
+            <p style="font-weight: 700; color: var(--pink); font-size: 0.9rem;" id="status">0% UNLOCKED</p>
+        </div>
+
+        <div id="selection-screen" class="hidden">
+            <h1>Pick Your Vibe ✨</h1>
+            <p class="sub">Sourav is at your service! Choose one:</p>
+            
+            <div class="option-grid">
+                <div class="option-card" onclick="confirm('Dinner Date', 'Dress up and let\'s feed our souls. A romantic evening is calling! 🥂')">
+                    <img src="dinner.jpg" class="option-img" alt="Dinner">
+                    <h3>Dinner Date</h3>
+                    <p>Candlelight, great food, and just us.</p>
+                    <button class="select-btn">SELECT</button>
+                </div>
+                <div class="option-card" onclick="confirm('Shopping Spree', 'Clear your wishlist! Consider me your bag carrier and credit card. 🛍️')">
+                    <img src="shopping.jpg" class="option-img" alt="Shopping">
+                    <h3>Shopping</h3>
+                    <p>Your wish is my command. Let's go!</p>
+                    <button class="select-btn">SELECT</button>
+                </div>
+                <div class="option-card" onclick="confirm('Cozy Chill', 'Pizza, cooking, snuggles, and our favorite movies. The perfect reset. 🍕')">
+                    <img src="chill.jpg" class="option-img" alt="Chill">
+                    <h3>Cozy Chill</h3>
+                    <p>Snacks, blankets, and pure comfort.</p>
+                    <button class="select-btn">SELECT</button>
+                </div>
+                <div class="option-card" onclick="confirm('Long Drive', 'Good music, a full tank, and nowhere to be but together. 🚗')">
+                    <img src="drive.jpg" class="option-img" alt="Drive">
+                    <h3>Long Drive</h3>
+                    <p>Windows down, sunset vibes, and us.</p>
+                    <button class="select-btn">SELECT</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="final-screen" class="hidden">
+            <h2 style="color: var(--pink); font-size: 1.1rem; letter-spacing: 2px;">VOUCHER ACTIVATED 🎟️</h2>
+            <h1 id="final-choice" style="font-size: 2.2rem; margin: 10px 0;"></h1>
+            <p id="final-desc" style="margin: 0 0 20px 0; color: #666; font-size: 1rem;"></p>
+            
+            <div style="border-top: 2px dashed #ffccd5; margin: 25px 0;"></div>
+            <p style="font-size: 0.8rem; font-weight: 700; color: #888;">USE IT BEFORE IT EXPIRES:</p>
+            <span id="countdown">02:00:00</span>
+            
+            <a id="wa-link" href="#" class="whatsapp-btn">REDEEM NOW, SOURAV! ❤️</a>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts background logic
+        function createBgHeart() {
+            const h = document.createElement('div');
+            h.className = 'bg-heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            h.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 10000);
+        }
+        setInterval(createBgHeart, 600);
+
+        let progress = 0;
+        const heart = document.getElementById('click-heart');
+        const bar = document.getElementById('bar');
+        const status = document.getElementById('status');
+
+        heart.addEventListener('click', () => {
+            if(progress < 100) {
+                progress += 20;
+                bar.style.width = progress + "%";
+                status.innerText = progress + "% UNLOCKED";
+
+                if(progress === 100) {
+                    confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#ff4d6d', '#ff85a2', '#ffffff'] });
+                    setTimeout(() => {
+                        document.getElementById('quest-screen').classList.add('hidden');
+                        document.getElementById('selection-screen').classList.remove('hidden');
+                    }, 800);
+                }
+            }
+        });
+
+        function confirm(choice, desc) {
+            document.getElementById('selection-screen').classList.add('hidden');
+            document.getElementById('final-screen').classList.remove('hidden');
+            document.getElementById('final-choice').innerText = choice;
+            document.getElementById('final-desc').innerText = desc;
+
+            const msg = encodeURIComponent(`Hi Sourav! I've unlocked my gift! 🎁 I'm going with the ${choice}. Let's make it happen! ❤️`);
+            document.getElementById('wa-link').href = `https://wa.me/917002824385?text=${msg}`;
+
+            startTimer(2 * 60 * 60);
+        }
+
+        function startTimer(duration) {
+            let timer = duration, hrs, mins, secs;
+            const timerInterval = setInterval(() => {
+                hrs = Math.floor(timer / 3600);
+                mins = Math.floor((timer % 3600) / 60);
+                secs = timer % 60;
+                document.getElementById('countdown').innerText = 
+                    (hrs<10?"0":"")+hrs + ":" + (mins<10?"0":"")+mins + ":" + (secs<10?"0":"")+secs;
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('countdown').innerText = "EXPIRED";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
